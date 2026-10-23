@@ -107,6 +107,19 @@ owner authorizes in an external browser → status updates automatically. Add th
 owner's SSH destinations, optional passwords and Groq key through the UI.
 VPN registration is separate from an SSH session's authorization QR.
 
+If the owner wants the optional Hermes face/voice app, follow the separate
+[companion setup](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Setup) after the base terminal/audio work. Build the
+Rust component for this exact target and verify its old-kernel runtime before
+claiming it works. Use this installation's own Hermes/Umbrel account, CA trust
+and Groq key. Password-only and optional 2FA login are supported; no preconfigured
+cookie, conversation ID or API key belongs in a fresh image. The companion is
+installed on the reference Moto with native fixtures passing; actual-owner
+voice acceptance remains open. Include both the Rust core and pinned local
+activation helper/model. Give the owner the
+[Portuguese first-use tutorial](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Quickstart-PT) and
+[instructions to send Hermes itself](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent). The client agent
+must not configure the server or access the Umbrel host.
+
 ## Phase 6 — owner acceptance, unplugged
 
 Prove shutdown and Power-on without USB first. Then verify screen off/on, touch,

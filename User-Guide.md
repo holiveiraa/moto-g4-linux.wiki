@@ -1,5 +1,32 @@
 # Using the phone
 
+## Hermes: open a voice companion, return to your terminal
+
+After [first connection setup](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Setup#first-connection-checklist), open
+**Painel → Hermes**. A fullscreen animated face replaces the terminal view.
+Say **Olá Hermes**, wait for **Olá! Estou ouvindo.**, then ask your question.
+The app detects the end of your speech, transcribes with Groq, asks your
+existing Hermes and speaks through its Edge TTS service. It then listens again
+without another tap or wake phrase.
+
+- **Nova conversa** starts a fresh Moto context in the same profile. Earlier
+  chats remain on the server; Telegram and permanent profile memory are separate.
+- **Voltar a dormir** returns to local activation.
+- **Voltar ao terminal**, **Fechar aplicativo** or **×** closes the app,
+  releases its audio and restores the existing terminal sessions.
+- **···** or holding the face opens setup, text/history and recovery controls.
+
+The selected Moto conversation persists when reopening the app. Initial setup
+uses private touch fields; normal conversation is by voice. Capture pauses
+while transcribing, waiting for a reply and speaking. Voice interruption during
+playback is not established. Closing or blanking stops listening.
+
+The app is experimental; live voice/noise/heat acceptance is still required.
+See [tutorial em português](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Quickstart-PT),
+[instructions to give your Hermes server](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent) and
+[interface images](https://github.com/holiveiraa/moto-g4-linux/wiki/Screenshots). The following terminal features work
+independently of configuring Hermes.
+
 ## Power and everyday controls
 
 Short Power toggles the screen. Hold for about 1.2 seconds and release to open
@@ -10,6 +37,13 @@ test independence without it. Screen off does not lock or suspend Linux.
 
 Volume buttons control speaker volume; zero mutes. Brightness uses the wide
 slider or −/+ buttons. Text size is under **System → Terminal and keyboard**.
+
+## Appearance
+
+**Panel → Appearance** offers Jade, Midnight and Paper. A tap previews the theme
+across the panel, keyboard and terminal. **Save theme** keeps it; Back or returning
+to the terminal cancels an unsaved preview. Changing brightness preserves the
+chosen theme and keyboard.
 
 ## First Wi-Fi and Tailscale login
 
@@ -52,6 +86,12 @@ Esc, Tab, Ctrl, Alt, Shift and arrows have dedicated keys. Tap a modifier, then
 the next key; hold Backspace/arrows to repeat. **#+=** opens symbols. Active form
 fields have a green border/title and a native blinking caret. Tab/Shift-Tab move
 between enabled fields, and keyboard taps retain the field's input destination.
+
+The keyboard toolbar switches between **Term**, **Code** and **PT**. Code brings
+brackets and operators forward; PT adds Portuguese accented letters and ç.
+Shift also uppercases accented letters. The symbol page supplies digits when
+the current layout uses its first row for accents or operators. Layout changes
+retain the active field and do not submit it.
 
 ## Dictation and audio
 

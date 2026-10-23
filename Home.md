@@ -1,9 +1,10 @@
-![Moto G4 Linux — a terminal-first second life](https://raw.githubusercontent.com/holiveiraa/moto-g4-linux/main/docs/assets/banner.svg)
+![Moto G4 Linux — Hermes with a face and a voice, plus a real Linux terminal](https://raw.githubusercontent.com/holiveiraa/moto-g4-linux/main/docs/assets/banner.svg)
 
 # Moto G4 Linux handbook
 
-Give a retired phone a second life as a native Linux terminal: touch-friendly
-keys, persistent terminal tabs, saved Wi-Fi, Tailscale, SSH and optional dictation.
+Give a retired phone a second life as a **fullscreen Hermes voice companion**
+and a **native Linux terminal**. Open the animated face, say **Olá Hermes**,
+converse hands-free and return to persistent terminal tabs, SSH and Tailscale.
 
 [Comece em português](https://github.com/holiveiraa/moto-g4-linux/wiki/Portugues) · [Source and screenshots](https://github.com/holiveiraa/moto-g4-linux/blob/main/README.md) ·
 [Contribute](https://github.com/holiveiraa/moto-g4-linux/wiki/Contributing)
@@ -14,14 +15,34 @@ keys, persistent terminal tabs, saved Wi-Fi, Tailscale, SSH and optional dictati
 
 ## Start here
 
-1. **Check your phone:** read the [hardware/status matrix](https://github.com/holiveiraa/moto-g4-linux/wiki/Hardware-Status).
-2. **Bring your coding agent:** use the [agent installation workflow](https://github.com/holiveiraa/moto-g4-linux/wiki/Agent-Installation),
-   with prompts in English and Portuguese.
-3. **Plan before installing:** review [installation and recovery](https://github.com/holiveiraa/moto-g4-linux/wiki/Installation).
+| You want to… | Start with… |
+| --- | --- |
+| Connect your existing Hermes to the Moto | [First connection checklist](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Setup#first-connection-checklist) / [tutorial em português](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Quickstart-PT) |
+| Tell Hermes what to prepare on its server side | **[Instructions to send your Hermes agent](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent)** — includes ready-to-copy prompts |
+| See the face, terminal and controls | [Screenshot gallery](https://github.com/holiveiraa/moto-g4-linux/wiki/Screenshots) |
+| Install Linux on another handset | [Hardware compatibility](https://github.com/holiveiraa/moto-g4-linux/wiki/Hardware-Status), [agent workflow](https://github.com/holiveiraa/moto-g4-linux/wiki/Agent-Installation), [installation/recovery](https://github.com/holiveiraa/moto-g4-linux/wiki/Installation) |
+
+## Connect your Hermes
+
+The **Moto app** handles local activation, microphone capture, Groq
+transcription, the face and playback. **Your existing Hermes** handles the
+chosen agent profile, conversation/tools and Edge speech synthesis. The phone
+uses a separate conversation in that profile; **Nova conversa** changes context
+without resetting Telegram. Closing the app releases audio and restores Linux.
+
+For Umbrel, the existing app gateway/login stays in front of Hermes's built-in
+chat/audio APIs. Password-only and challenged 2FA accounts are supported. No
+extra server plugin is required for the documented contract. The owner gives
+the [server guide](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent) to Hermes itself; the client agent
+does not administer the Umbrel host or configure Hermes remotely.
+
+The app is installed on the reference phone with native fixture tests passing.
+Real wake/noise, thermal/battery and complete live conversation acceptance
+remain open. [Current evidence](https://github.com/holiveiraa/moto-g4-linux/wiki/Hardware-Status#fullscreen-hermes-voice-pet-revision--installed-live-voice-pending).
 
 ## Use your phone
 
-The [user guide](https://github.com/holiveiraa/moto-g4-linux/wiki/User-Guide) covers terminal tabs, keyboard shortcuts, saved
+The [user guide](https://github.com/holiveiraa/moto-g4-linux/wiki/User-Guide) covers Hermes voice commands, terminal tabs, keyboard shortcuts, saved
 Wi-Fi, first Tailscale enrollment, SSH favorites, dictation, audio and power.
 For failures, start with [troubleshooting](https://github.com/holiveiraa/moto-g4-linux/wiki/Troubleshooting) and preserve logs
 privately before changing the system.
@@ -32,6 +53,10 @@ privately before changing the system.
 | --- | --- |
 | Build the kernel, boot components and clean userspace | [Building](https://github.com/holiveiraa/moto-g4-linux/wiki/Building) |
 | Understand boot, services, UI and integration contracts | [Architecture](https://github.com/holiveiraa/moto-g4-linux/wiki/Architecture) |
+| Review the Alpine UI update and its validation | [Interface refresh](https://github.com/holiveiraa/moto-g4-linux/wiki/Interface-Refresh) |
+| Review the Rust voice companion and Umbrel integration | [Hermes research and implementation](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Assistant-Plan) |
+| Build and configure the optional voice companion with your own account | [Hermes setup](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Setup) |
+| Let Hermes prepare its own app side, without Umbrel host access | [Hermes-side agent instructions](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent) |
 | Verify changes without disturbing live sessions | [Testing](https://github.com/holiveiraa/moto-g4-linux/wiki/Testing) |
 | Propose fixes and contribute | [Contributing](https://github.com/holiveiraa/moto-g4-linux/wiki/Contributing) |
 | Understand security limits and report vulnerabilities | [Security](https://github.com/holiveiraa/moto-g4-linux/wiki/Security) |

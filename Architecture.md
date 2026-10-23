@@ -13,6 +13,9 @@ flowchart TD
     D --> V[Supervised tailscaled / persistent identity]
     X --> S[Saved SSH destinations / OpenSSH or Tailscale SSH]
     X --> Q[Microphone / optional Groq dictation]
+    X --> HC[Optional Rust Hermes companion / Tk host]
+    HC --> HG[Existing Umbrel app gateway / login]
+    HG --> HA[Hermes built-in chat / audio APIs]
 ```
 
 ## Layers and source locations
@@ -25,10 +28,25 @@ flowchart TD
 | Service ordering | `config/moto-*.openrc` | ADSP before WCNSS and desktop/network |
 | Input | `native/moto-inputd.py` | Correct contact lifetime and uinput translation |
 | UI | `moto-shell.py`, `moto-panel.py`, `moto-widgets.py` | Touch keyboard, focus, scroll, fixed actions |
+| Appearance | `moto-experience.py`, `moto-appearance.py` | Built-in palettes, preview/revert, atomic merged preferences and keyboard layouts |
 | Terminals | `moto-terminals.py` | xterm/tmux, immutable window IDs |
 | Network | `moto-wifi*.py`, `moto-services.py` | Saved profiles, guarded operations, distinct VPN state |
 | SSH | `moto-hosts.py`, `moto-ssh-*.py` | Private endpoint-bound credentials, argv, host-key checks |
 | Audio/voice | `moto-audio*.py`, `moto-voice*.py`, `moto-quick-voice.py` | Native ALSA; cloud transcription is optional |
+| Optional companion | `companion/`, `moto-hermes*.py`, `moto-capture.py` | Rust protocol/state/face/speech, native form focus, shared capture lease; experimental app |
+
+The [companion setup](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Setup) documents its independent build, private
+login, provider setup and pending device acceptance. It uses the existing
+Hermes APIs without installing a server plugin when the inspected contracts
+match. [Hermes itself prepares its app/profile](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent); the
+client agent handles only the phone. Umbrel gateway/login/TLS remain in place.
+
+The app is a client of the existing Hermes, not another agent model on the
+phone. The local wake helper processes standby audio without a network client.
+Only post-activation speech goes to Groq; text then goes through the protected
+Hermes chat API and replies through its Edge speech relay. The phone owns its
+conversation ID in the configured profile. Closing retains it; **Nova conversa**
+replaces it after server confirmation. Telegram sessions are not merged.
 
 ## Important adaptations
 
@@ -45,6 +63,13 @@ flowchart TD
   implements touch interaction rather than a terminal emulator or SSH protocol.
 - **Focus:** logical destination and native Tk focus are synchronized; event-bound
   focus restoration does not run as a permanent focus-stealing timer.
+- **Idle work:** control and worker-completion sockets wake Tk through file
+  handlers. Periodic UI work slows when inactive/blanked; header drawing is
+  skipped when its visible state is unchanged. A failed transcription does not
+  retain a fast recording timer. These changes do not implement suspend.
+- **Themes:** the desktop launcher execs xterm with argv from a built-in palette.
+  Live OSC color output is restricted to a verified xterm ancestor's tmux client
+  tty, never a pane's stdin. Unsaved previews revert on navigation.
 - **Dictation:** capture is local; transcription sends the chosen audio to Groq.
   Paste is tied to the intended pane and never submits Enter automatically.
 
@@ -57,8 +82,19 @@ flowchart TD
 | `/root/.config/moto-linux/hosts.json` | SSH destination metadata |
 | `/root/.config/moto-linux/ssh-passwords/` | Optional private endpoint-bound passwords |
 | `/root/.config/moto-linux/groq.json` | Optional owner API key |
+| `/root/.config/moto-linux/hermes.json` | Optional companion endpoint/account/profile settings |
+| `/root/.config/moto-linux/hermes-auth.json` | Optional revocable app session cookie; never clone |
+| `/root/.config/moto-linux/hermes-task.json` | Owned conversation ID and uncertain-task marker; no prompt text |
 | `/var/lib/moto-audio-volume.json` | Volume preference |
-| `/root/.config/moto-linux/ux.json` | Brightness preference |
+| `/root/.config/moto-linux/ux.json` | Brightness, saved theme and keyboard layout preferences |
 
 These paths are personal configuration, not release inputs. Permission-protected
 credential files are not an encrypted vault. See [security](https://github.com/holiveiraa/moto-g4-linux/wiki/Security).
+
+The optional Hermes view uses an immersive native Canvas with compact animated
+Rust vector poses. A separate local-only Rust listener owns ALSA/WebRTC VAD and
+a pinned whisper.cpp helper; the main worker alone handles Groq/Hermes/Edge.
+Standby audio never produces an upload event. Active voice pauses during
+network work/playback and resumes automatically after the acoustic tail.
+Epoch checks discard abandoned-screen transcription callbacks. See
+[design and limits](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Assistant-Plan) before treating local wake as accepted.

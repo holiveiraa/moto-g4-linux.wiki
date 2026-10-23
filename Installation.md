@@ -4,6 +4,12 @@ Start with the [agent workflow](https://github.com/holiveiraa/moto-g4-linux/wiki
 an engineering task for the confirmed hardware, not a one-command installer.
 No prebuilt public image is provided, and another owner's images are not inputs.
 
+**Already running this Linux port?** Configuring the Hermes companion does not
+require reflashing. Follow [its userspace build/setup](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Setup), or the
+[Portuguese first-connection tutorial](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Quickstart-PT) if its runtime
+components are installed. Give the server instructions to
+[Hermes itself](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent); never use Umbrel host access.
+
 ## Prerequisites
 
 - A compatible Moto G4 Plus, charged and with a reliable data USB cable.

@@ -13,6 +13,14 @@
 - [User guide](https://github.com/holiveiraa/moto-g4-linux/wiki/User-Guide)
 - [Troubleshooting](https://github.com/holiveiraa/moto-g4-linux/wiki/Troubleshooting)
 
+### Hermes companion
+
+- **[Configurar em português](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Quickstart-PT)**
+- **[Instructions for your Hermes server](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Server-Agent)**
+- [Phone setup / first connection](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Setup)
+- [Face, terminal & screenshots](https://github.com/holiveiraa/moto-g4-linux/wiki/Screenshots)
+- [Research & implementation](https://github.com/holiveiraa/moto-g4-linux/wiki/Hermes-Assistant-Plan)
+
 ### Development
 
 - [Building](https://github.com/holiveiraa/moto-g4-linux/wiki/Building)
